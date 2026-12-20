@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Save Street Children Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --green-900: #123524;
+      --green-700: #1f6f43;
+      --green-600: #2d8f55;
+      --green-500: #3ea765;
+      --green-100: #e7f6eb;
+      --green-050: #f5fbf6;
+      --white: #ffffff;
+      --text: #243126;
+      --muted: #607164;
+      --shadow: 0 20px 45px rgba(18, 53, 36, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --nav-height: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(62, 167, 101, 0.14), transparent 28%),
+        linear-gradient(180deg, #fcfffc 0%, #f4fbf6 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(18, 53, 36, 0.1);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+      max-width: 320px;
+    }
+
+    .site-header.scrolled .brand {
+      color: var(--green-900);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(62, 167, 101, 0.95), rgba(31, 111, 67, 0.95));
+      box-shadow: 0 12px 25px rgba(18, 53, 36, 0.22);
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      transition: color 0.25s ease;
+    }
+
+    .site-header.scrolled .nav-links a {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--green-500);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      color: #9bf0b5;
+    }
+
+    .site-header.scrolled .nav-links a:hover,
+    .site-header.scrolled .nav-links a:focus-visible,
+    .site-header.scrolled .nav-links a.active {
+      color: var(--green-700);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1101;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      position: absolute;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .site-header.scrolled .menu-toggle span {
+      background: var(--green-900);
+    }
+
+    .menu-toggle span:nth-child(1) {
+      transform: translate(-50%, -7px);
+    }
+
+    .menu-toggle span:nth-child(2) {
+      transform: translate(-50%, 0);
+    }
+
+    .menu-toggle span:nth-child(3) {
+      transform: translate(-50%, 7px);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translate(-50%, 0) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translate(-50%, 0) rotate(-45deg);
+    }
+
+    .mobile-panel {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 28, 18, 0.58);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: calc(var(--nav-height) + 1rem) 1rem 1rem;
+      z-index: 1050;
+    }
+
+    .mobile-panel.open {
+      display: flex;
+    }
+
+    .mobile-menu {
+      width: min(320px, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(62, 167, 101, 0.14);
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a:focus-visible,
+    .mobile-menu a.active {
+      background: var(--green-100);
+      color: var(--green-700);
+      transform: translateX(4px);
+    }
+
+    .page-hero {
+      padding: calc(var(--nav-height) + 4rem) 0 3rem;
+      background:
+        linear-gradient(135deg, rgba(18, 53, 36, 0.92), rgba(31, 111, 67, 0.82)),
+        url("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .page-hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card,
+    .form-card,
+    .map-card,
+    .cta-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31, 111, 67, 0.08);
+    }
+
+    .card {
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 50px rgba(18, 53, 36, 0.18);
+    }
+
+    .detail-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 1rem;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green-100), rgba(62, 167, 101, 0.2));
+      color: var(--green-700);
+      font-size: 1.4rem;
+    }
+
+    .card h3,
+    .form-card h2,
+    .map-card h2,
+    .cta-box h2 {
+      color: var(--green-900);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p,
+    .form-card p,
+    .map-card p {
+      color: var(--muted);
+    }
+
+    .form-card,
+    .map-card {
+      padding: 1.6rem;
+    }
+
+    .form-card p,
+    .map-card p {
+      margin-bottom: 1rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+      color: var(--green-900);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid rgba(31, 111, 67, 0.15);
+      border-radius: 16px;
+      padding: 0.95rem 1rem;
+      background: #fbfffc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 4px rgba(62, 167, 101, 0.12);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(31, 111, 67, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 36px rgba(31, 111, 67, 0.4);
+    }
+
+    .map-placeholder {
+      min-height: 250px;
+      border-radius: 20px;
+      background:
+        linear-gradient(rgba(18, 53, 36, 0.18), rgba(18, 53, 36, 0.18)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO6E8AxAoneej_8pZYCtDVIpSxry9ivlzy4g&s") center/cover no-repeat;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--white);
+      font-weight: 600;
+      padding: 1rem;
+    }
+
+    .cta-section {
+      padding-top: 1rem;
+      padding-bottom: 5rem;
+    }
+
+    .cta-box {
+      padding: 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(18, 53, 36, 0.96), rgba(31, 111, 67, 0.9));
+      color: var(--white);
+      box-shadow: 0 20px 45px rgba(18, 53, 36, 0.22);
+    }
+
+    .cta-box h2 {
+      color: var(--white);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-box p {
+      max-width: 620px;
+      margin: 0 auto 1.4rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .footer {
+      background: var(--green-900);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 480px;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      background: var(--green-500);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 1080px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-shell {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand {
+        max-width: 240px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-height: 76px;
+      }
+
+      .container {
+        width: min(100% - 1.25rem, 1100px);
+      }
+
+      .page-hero {
+        padding: calc(var(--nav-height) + 3rem) 0 2.5rem;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .form-card,
+      .map-card,
+      .cta-box {
+        padding: 1.5rem;
+      }
+
+      .footer-shell {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><i class="fa-solid fa-heart"></i></span>
+          <span class="brand-text">Save Street Children Uganda</span>
+        </a>
+<!-- The navigation links are structured as an unordered list with the class "nav-links". Each list item contains an anchor tag linking to different pages of the website, such as Home, About, Programs, Donate, Contact, and Get Involved. This structure allows for easy navigation and accessibility, ensuring that users can quickly find the information they need about the organization and its initiatives. The links are styled to provide visual feedback on hover and focus states, enhancing the user experience while navigating through the site. -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="get involved.html">Get Involved</a></li>
+        </ul>
+<!-- The menu toggle button is designed for mobile navigation, allowing users to open and close the mobile menu. It consists of three spans that create the hamburger icon, which transforms into a close icon when the menu is expanded. The button includes ARIA attributes for accessibility, indicating its role and state to assistive technologies. When clicked, it toggles the visibility of the mobile navigation panel, providing an intuitive way for users on smaller screens to access the site's navigation links without cluttering the interface. -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobilePanel">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+<!-- The mobile navigation panel is a fixed overlay that appears when the menu toggle button is activated. It contains a vertical list of navigation links, similar to the desktop version, but optimized for mobile devices. The panel is designed to cover the entire viewport with a semi-transparent background, providing a clear focus on the navigation options while still allowing users to see the underlying content. The links within the mobile menu are styled for easy tapping and include hover and focus states for better usability. This approach ensures that users on mobile devices can navigate the site effectively without sacrificing functionality or aesthetics. -->
+  <div class="mobile-panel" id="mobilePanel">
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="donate.html">Donate</a>
+      <a href="contact.html">Contact</a>
+      <a href="get involved.html">Get Involved</a>
+    </nav>
+  </div>
+<!-- The main content of the contact page is structured into several sections, starting with a hero section that features a background image and a welcoming message. This is followed by a details grid that highlights key contact information such as phone number, email, and location, each presented in a card format for visual appeal. The next section includes a contact form where users can submit their inquiries or messages directly through the website, alongside a map placeholder that provides a visual representation of the organization's location. Finally, there is a call-to-action section encouraging visitors to get involved with the organization, leading to further engagement opportunities. The footer contains additional information about the organization and links to social media platforms for continued connection. -->
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you</p>
+      </div>
+    </section>
+<!-- The contact page is designed to facilitate communication between visitors and the organization. It provides multiple channels for contact, including a phone number, email address, and physical location, all prominently displayed in a visually appealing format. The contact form allows users to easily send messages or inquiries directly through the website, making it convenient for those who prefer digital communication. Additionally, the inclusion of a map placeholder helps users visualize the organization's location, enhancing their connection to the cause. The call-to-action section encourages further engagement, inviting visitors to join the organization's efforts in making a difference. Overall, the contact page serves as a crucial touchpoint for fostering relationships and encouraging support for Save Street Children Uganda. -->
+    <section class="section">
+      <div class="container">
+        <div class="details-grid">
+          <article class="card">
+            <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
+            <h3>Phone Number</h3>
+            <p>+25678948464</p>
+          </article>
+<!-- Each contact detail is presented in a card format, featuring an icon that visually represents the type of contact information (phone, email, location). The cards are designed to be visually distinct and easy to read, with a clear hierarchy of information. The use of icons helps users quickly identify the type of contact information being presented, while the consistent styling across all cards creates a cohesive and professional appearance. This design approach enhances the user experience by making it easy for visitors to find and understand the contact information they need to connect with Save Street Children Uganda. -->
+          <article class="card">
+            <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <h3>Email</h3>
+            <p>SSCU.GMAIL.COM</p>
+          </article>
+<!-- The location card displays the organization's physical address in a clear and accessible format, ensuring that visitors can easily find and navigate to the location. The card is designed with a consistent style that aligns with the overall aesthetic of the contact page, creating a cohesive and professional appearance. This approach helps users understand the organization's presence in the community and facilitates direct communication or visits. -->
+          <article class="card">
+            <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Location</h3>
+            <p>Kampala, Matugga Road<br>P.O. Box 1278</p>
+          </article>
+        </div>
+<!-- The contact form is a user-friendly interface that allows visitors to easily send messages or inquiries directly through the website. It includes fields for the user's name, email address, and message, all of which are required for submission. The form is designed with clear labels and placeholder text to guide users in providing the necessary information. Upon submission, the form triggers a JavaScript function that displays a thank-you message and resets the form fields, providing immediate feedback to the user. This interactive element enhances the user experience by making it easy and convenient for visitors to reach out to Save Street Children Uganda with their questions, suggestions, or messages of support. -->
+        <div class="contact-grid">
+          <article class="form-card">
+            <h2>Send Us a Message</h2>
+            <p>Have a question, suggestion, or message of support? Fill in the form below.</p>
+<!-- The contact form is a user-friendly interface that allows visitors to easily send messages or inquiries directly through the website. It includes fields for the user's name, email address, and message, all of which are required for submission. The form is designed with clear labels and placeholder text to guide users in providing the necessary information. Upon submission, the form triggers a JavaScript function that displays a thank-you message and resets the form fields, providing immediate feedback to the user. This interactive element enhances the user experience by making it easy and convenient for visitors to reach out to Save Street Children Uganda with their questions, suggestions, or messages of support. -->
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required>
+              </div>
+<!-- The email field in the contact form is designed to capture the user's email address, which is essential for follow-up communication. It is marked as required to ensure that users provide a valid email address before submitting the form. The input type is set to "email," which enables built-in validation for proper email formatting, enhancing the accuracy of the information collected. The placeholder text provides guidance to users on what information to enter, making the form more user-friendly and encouraging successful submissions. This field plays a crucial role in facilitating ongoing communication between Save Street Children Uganda and its supporters, allowing the organization to respond to inquiries and build relationships with its audience. -->
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your email address" required>
+              </div>
+<!-- The message field in the contact form is a textarea that allows users to provide detailed information, ask questions, or share their thoughts with Save Street Children Uganda. It is designed to accommodate longer text input, making it suitable for users who want to express themselves more fully. The field is marked as required to ensure that users provide a message before submitting the form, which helps the organization understand the purpose of the contact and respond appropriately. The placeholder text encourages users to write their message, making the form more inviting and user-friendly. This field is essential for fostering meaningful communication between the organization and its supporters, allowing for a deeper connection and engagement with the cause. -->
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+              </div>
+<!-- The submit button is designed to be visually appealing and easy to interact with, encouraging users to complete the contact form. It features a primary button style with a gradient background and a subtle shadow, making it stand out on the page. The button includes an icon of a paper plane, which visually reinforces the action of sending a message. When clicked, the button triggers the form submission process, which is handled by JavaScript to provide immediate feedback to the user. This design choice enhances the user experience by making the call-to-action clear and inviting, ultimately encouraging more visitors to reach out to Save Street Children Uganda with their inquiries or messages of support. -->
+              <button type="submit" class="button-primary">
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit
+              </button>
+            </form>
+          </article>
+<!-- The location card displays the organization's physical address in a clear and accessible format, ensuring that visitors can easily find and navigate to the location. The card is designed with a consistent style that aligns with the overall aesthetic of the contact page, creating a cohesive and professional appearance. This approach helps users understand the organization's presence in the community and facilitates direct communication or visits. -->
+          <article class="map-card">
+            <h2>Our Location</h2>
+            <p>We are based in Kampala along Matugga Road and welcome partnerships, support, and community engagement.</p>
+            <div class="map-placeholder">
+              <div>
+                <i class="fa-solid fa-map-location-dot" style="font-size: 2rem; margin-bottom: 0.7rem;"></i>
+                <div>Kampala, Matugga Road</div>
+                <div>P.O. Box 1278</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+<!-- The call-to-action section is designed to inspire visitors to take the next step in supporting Save Street Children Uganda. It features a compelling headline that encourages action, along with a brief message that emphasizes the impact of joining the cause. The primary button is prominently displayed, inviting users to get involved with the organization. This section serves as a crucial touchpoint for converting visitors into active supporters, providing a clear and motivating pathway for engagement. By highlighting the opportunity to make a difference, the call-to-action section helps to foster a sense of community and shared purpose among visitors, ultimately driving greater involvement and support for the organization's mission. -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Want to Make a Difference?</h2>
+          <p>Join us in changing lives</p>
+          <a href="get involved.html" class="button-primary">
+            <i class="fa-solid fa-hands-helping"></i>
+            Get Involved
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- The footer of the contact page provides additional information about Save Street Children Uganda and includes links to the organization's social media profiles. It features a brief description of the organization's mission and a call to action for visitors to connect with them on various platforms. The social media links are designed with icons for easy recognition and are styled to encourage interaction. The footer also includes a copyright notice, reinforcing the organization's brand and providing a sense of professionalism. This section serves as a final touchpoint for visitors, offering them multiple ways to stay connected and engaged with Save Street Children Uganda beyond the website. -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <h3>Save Street Children Uganda</h3>
+          <p>Together we can create safer tomorrows for children and families across Uganda.</p>
+        </div>
+<!-- The social media links in the footer provide visitors with easy access to Save Street Children Uganda's online presence, allowing them to connect and engage with the organization on various platforms. Each link is represented by a recognizable icon, making it easy for users to identify and click on their preferred social media channel. These links serve as an important tool for building a community around the organization's mission, enabling supporters to stay informed about news, events, and opportunities to get involved. By including these links in the footer, Save Street Children Uganda encourages ongoing engagement and fosters a sense of connection with its audience, ultimately strengthening its impact and reach. -->
+        <ul class="social-links" aria-label="Social media links">
+          <li><a  aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a  aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a  aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a  aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">&copy; 2026 Save Street Children Uganda. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
+    const mobileLinks = mobilePanel.querySelectorAll("a");
+    const contactForm = document.getElementById("contactForm");
+// The JavaScript code enhances the interactivity and functionality of the contact page. It includes event listeners for scrolling, resizing, and form submission to provide a dynamic user experience. The setHeaderState function toggles the "scrolled" class on the header based on the scroll position, creating a visual effect as users navigate the page. The toggleMenu function manages the opening and closing of the mobile navigation panel, ensuring that it is accessible and user-friendly on smaller screens. Additionally, the contact form submission is handled to display a thank-you message and reset the form fields, providing immediate feedback to users after they reach out to Save Street Children Uganda. Overall, this JavaScript code contributes to a seamless and engaging user experience on the contact page. -->
+    function setHeaderState() {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }
+// The closeMenu function is responsible for closing the mobile navigation panel when it is open. It removes the "open" class from the mobilePanel element, updates the ARIA attribute to indicate that the menu is no longer expanded, and restores the body's overflow property to allow scrolling again. This function is called in various event listeners to ensure that the mobile menu behaves correctly in response to user interactions, such as clicking outside the menu or resizing the window. By centralizing this functionality in a single function, the code remains organized and easier to maintain.
+    function closeMenu() {
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+// The toggleMenu function manages the state of the mobile navigation panel when the menu toggle button is clicked. It toggles the "open" class on the mobilePanel element, which controls its visibility. The function also updates the ARIA attribute to reflect whether the menu is expanded or not, enhancing accessibility for users with assistive technologies. Additionally, it modifies the body's overflow property to prevent background scrolling when the menu is open, ensuring a focused user experience. This function is essential for providing a responsive and intuitive navigation experience on mobile devices.
+    function toggleMenu() {
+      const isOpen = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+// Event listeners are set up to handle various user interactions, such as clicking the menu toggle button, clicking outside the mobile panel to close it, and submitting the contact form. The scroll and resize event listeners ensure that the header's appearance adapts to the user's actions, while the form submission listener provides immediate feedback to users after they send a message. These event listeners work together to create a dynamic and responsive user experience on the contact page.
+    menuToggle.addEventListener("click", toggleMenu);
+// The click event listener on the mobilePanel checks if the user clicks outside the mobile menu (i.e., on the panel itself) to close the menu. This enhances usability by allowing users to easily dismiss the mobile navigation without having to click the toggle button again. By comparing the event target to the mobilePanel, it ensures that only clicks outside the menu will trigger the closeMenu function, providing a more intuitive interaction for users on mobile devices.
+    mobilePanel.addEventListener("click", function (event) {
+      if (event.target === mobilePanel) {
+        closeMenu();
+      }
+    });
+// Each link within the mobile navigation panel has a click event listener that triggers the closeMenu function. This ensures that when a user selects a navigation link, the mobile menu will automatically close, providing a seamless transition to the selected page. This behavior enhances the user experience by reducing the number of interactions required to navigate the site on mobile devices, making it more efficient and user-friendly.
+    mobileLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+// The submit event listener on the contact form prevents the default form submission behavior, which would typically involve sending the data to a server and refreshing the page. Instead, it displays a thank-you message to the user, acknowledging their effort to reach out to Save Street Children Uganda. After showing the alert, it resets the form fields, allowing users to easily send another message if they wish. This approach provides immediate feedback and maintains a smooth user experience without unnecessary page reloads.
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      alert("Thank you for reaching out to Save Street Children Uganda. We will get back to you soon.");
+      contactForm.reset();
+    });
+// The scroll event listener on the window calls the setHeaderState function whenever the user scrolls, allowing the header to update its appearance based on the scroll position. This creates a dynamic visual effect that enhances the user experience as they navigate through the page. The passive option is set to true to improve performance by allowing the browser to optimize scrolling behavior without waiting for the event handler to execute.
+    window.addEventListener("scroll", setHeaderState, { passive: true });
+// The resize event listener on the window checks if the viewport width exceeds 860 pixels, which is the breakpoint for switching between mobile and desktop navigation. If the window is resized to be wider than this threshold, it calls the closeMenu function to ensure that the mobile menu is closed when transitioning to a desktop layout. This helps maintain a consistent and user-friendly navigation experience across different screen sizes.
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) {
+        closeMenu();
+      }
+    });
+// The setHeaderState function is called once when the script loads to ensure that the header's initial state is correctly set based on the current scroll position. This is important for cases where the page may be loaded at a scroll position other than the top, ensuring that the header's appearance is consistent with the user's current view of the page.  
+    setHeaderState();
+  </script>
+</body>
+</html>
+

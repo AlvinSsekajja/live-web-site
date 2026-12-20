@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate | Save Street Children Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --green-900: #123524;
+      --green-700: #1f6f43;
+      --green-600: #2d8f55;
+      --green-500: #3ea765;
+      --green-100: #e7f6eb;
+      --green-050: #f5fbf6;
+      --white: #ffffff;
+      --text: #243126;
+      --muted: #607164;
+      --shadow: 0 20px 45px rgba(18, 53, 36, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --nav-height: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(62, 167, 101, 0.14), transparent 28%),
+        linear-gradient(180deg, #fcfffc 0%, #f4fbf6 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(18, 53, 36, 0.1);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+      max-width: 320px;
+    }
+
+    .site-header.scrolled .brand {
+      color: var(--green-900);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(62, 167, 101, 0.95), rgba(31, 111, 67, 0.95));
+      box-shadow: 0 12px 25px rgba(18, 53, 36, 0.22);
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      transition: color 0.25s ease;
+    }
+
+    .site-header.scrolled .nav-links a {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--green-500);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      color: #9bf0b5;
+    }
+
+    .site-header.scrolled .nav-links a:hover,
+    .site-header.scrolled .nav-links a:focus-visible,
+    .site-header.scrolled .nav-links a.active {
+      color: var(--green-700);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1101;
+    }
+
+    .menu-toggle span {
+      position: absolute;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .site-header.scrolled .menu-toggle span {
+      background: var(--green-900);
+    }
+
+    .menu-toggle span:nth-child(1) {
+      transform: translate(-50%, -7px);
+    }
+
+    .menu-toggle span:nth-child(2) {
+      transform: translate(-50%, 0);
+    }
+
+    .menu-toggle span:nth-child(3) {
+      transform: translate(-50%, 7px);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translate(-50%, 0) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translate(-50%, 0) rotate(-45deg);
+    }
+
+    .mobile-panel {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 28, 18, 0.58);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: calc(var(--nav-height) + 1rem) 1rem 1rem;
+      z-index: 1050;
+    }
+
+    .mobile-panel.open {
+      display: flex;
+    }
+
+    .mobile-menu {
+      width: min(320px, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(62, 167, 101, 0.14);
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a:focus-visible,
+    .mobile-menu a.active {
+      background: var(--green-100);
+      color: var(--green-700);
+      transform: translateX(4px);
+    }
+
+    .page-hero {
+      padding: calc(var(--nav-height) + 4rem) 0 3rem;
+      background:
+        linear-gradient(135deg, rgba(18, 53, 36, 0.92), rgba(31, 111, 67, 0.82)),
+        url("https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .page-hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 0.75rem;
+      color: var(--green-900);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .methods-grid,
+    .impact-points {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .methods-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .impact-points {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card,
+    .impact-card,
+    .chart-box,
+    .cta-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31, 111, 67, 0.08);
+    }
+
+    .card {
+      padding: 1.6rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 50px rgba(18, 53, 36, 0.18);
+    }
+
+    .method-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1rem;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green-100), rgba(62, 167, 101, 0.2));
+      color: var(--green-700);
+      font-size: 1.7rem;
+    }
+
+    .card h3,
+    .impact-card h3 {
+      color: var(--green-900);
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+    }
+
+    .card p,
+    .impact-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .impact-card {
+      padding: 1.5rem;
+      opacity: 0;
+      transform: translateY(36px);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .impact-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .impact-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 12px 24px rgba(31, 111, 67, 0.24);
+    }
+
+    .chart-box {
+      padding: 1.5rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+
+    .cta-section {
+      padding-top: 1rem;
+      padding-bottom: 5rem;
+    }
+
+    .cta-box {
+      padding: 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(18, 53, 36, 0.96), rgba(31, 111, 67, 0.9));
+      color: var(--white);
+      box-shadow: 0 20px 45px rgba(18, 53, 36, 0.22);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-box p {
+      max-width: 620px;
+      margin: 0 auto 1.4rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(31, 111, 67, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 36px rgba(31, 111, 67, 0.4);
+    }
+
+    .footer {
+      background: var(--green-900);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 480px;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      background: var(--green-500);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 1080px) {
+      .methods-grid,
+      .impact-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-shell {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand {
+        max-width: 240px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-height: 76px;
+      }
+
+      .container {
+        width: min(100% - 1.25rem, 1100px);
+      }
+
+      .page-hero {
+        padding: calc(var(--nav-height) + 3rem) 0 2.5rem;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .methods-grid,
+      .impact-points {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-wrap {
+        min-height: 300px;
+      }
+
+      .cta-box {
+        padding: 1.8rem;
+      }
+
+      .footer-shell {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><i class="fa-solid fa-heart"></i></span>
+          <span class="brand-text">Save Street Children Uganda</span>
+        </a>
+<!-- The navigation links are duplicated in the mobile menu for accessibility and ease of use on smaller screens. -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="donate.html" class="active" aria-current="page">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="get involved.html">Get Involved</a></li>
+        </ul>
+<!-- The mobile menu toggle button for accessibility and ease of use on smaller screens. -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobilePanel">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+<!-- The mobile navigation panel that appears when the menu toggle button is activated. It contains the same links as the main navigation for consistency and accessibility on mobile devices. -->
+  <div class="mobile-panel" id="mobilePanel">
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="donate.html" class="active" aria-current="page">Donate</a>
+      <a href="contact.html">Contact</a>
+      <a href="get involved.html">Get Involved</a>
+    </nav>
+  </div>
+<!-- The main content of the donate page, structured into sections that highlight different ways to donate, the impact of donations, and a call to action. Each section is designed to be visually engaging and informative, encouraging visitors to contribute to the cause. -->
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Donate</h1>
+        <p>Your support changes lives</p>
+      </div>
+    </section>
+<!-- This section outlines the various methods available for donating to the organization, providing clear and concise information about each option to encourage visitors to contribute. -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Ways to Donate</h2>
+          <p>Choose the giving method that works best for you and help us bring hope, safety, and opportunity to vulnerable children.</p>
+        </div>
+<!-- The grid of donation methods, each presented as a card with an icon and description. -->
+        <div class="methods-grid">
+          <article class="card">
+            <div class="method-icon"><i class="fa-regular fa-credit-card"></i></div>
+            <h3>Visa / Mastercard</h3>
+            <p>Make secure card donations quickly and conveniently to support our ongoing child care and education efforts.</p>
+          </article>
+<!-- Each card represents a different donation method, with an icon for visual recognition and a brief description to inform potential donors about how their contributions will help. -->
+          <article class="card">
+            <div class="method-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <h3>Mobile Money</h3>
+            <p>Use mobile money to send support instantly and help us respond rapidly to the daily needs of children.</p>
+          </article>
+<!-- The bank transfer and PayPal options provide additional ways for donors to contribute, catering to different preferences and ensuring that everyone can find a convenient method to support the cause. -->
+          <article class="card">
+            <div class="method-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h3>Bank Transfer</h3>
+            <p>Send direct bank transfers for one-time or recurring contributions that strengthen our long-term programs.</p>
+          </article>
+<!-- The PayPal option provides a flexible and trusted way for donors to contribute, ensuring that everyone can find a convenient method to support the cause. -->
+          <article class="card">
+            <div class="method-icon"><i class="fa-brands fa-paypal"></i></div>
+            <h3>PayPal</h3>
+            <p>Donate through PayPal for a flexible and trusted way to support children and families from anywhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+<!-- This section highlights the importance of donations and the real impact they have on the lives of children in Uganda, using engaging content and visuals to inspire visitors to contribute. -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why Donation Matters</h2>
+          <p>Every gift creates real impact by meeting urgent needs and building brighter futures for children across Uganda.</p>
+        </div>
+<!-- The impact points grid, showcasing the various ways donations help children, from providing shelter and education to ensuring healthcare and food security. Each point is presented with an icon and a brief description to illustrate the tangible benefits of donating. -->
+        <div class="impact-points">
+          <article class="impact-card reveal">
+            <div class="impact-icon"><i class="fa-solid fa-house-chimney-heart"></i></div>
+            <h3>Provides Shelter</h3>
+            <p>Donations help create safe places where children can rest, recover, and grow in security.</p>
+          </article>
+<!-- Each impact card highlights a specific area where donations make a difference, using icons and concise descriptions to communicate the importance of each aspect of our work. -->
+          <article class="impact-card reveal">
+            <div class="impact-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <h3>Supports Education</h3>
+            <p>Your support opens classroom doors with school fees, materials, uniforms, and mentorship.</p>
+          </article>
+<!-- The healthcare and food security points emphasize the critical role that donations play in ensuring that children receive the care and nutrition they need to thrive, reinforcing the message that every contribution has a meaningful impact. -->
+          <article class="impact-card reveal">
+            <div class="impact-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3>Ensures Healthcare</h3>
+            <p>Contributions make it possible for children to receive treatment, checkups, and wellness support.</p>
+          </article>
+<!-- The food security point emphasizes the importance of ensuring that children have access to regular, nutritious meals, which is essential for their growth and development. -->
+          <article class="impact-card reveal">
+            <div class="impact-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>Provides Food</h3>
+            <p>Regular meals and nutrition support help children stay healthy, focused, and ready to learn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+<!-- This section features a chart that visually represents the impact of donations across different support areas, providing a clear and engaging way for visitors to understand how their contributions make a difference. -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Impact of Your Donation</h2>
+          <p>Here is an example of how donations can be distributed across our key support areas.</p>
+        </div>
+<!-- The chart box contains a canvas element where the Chart.js library will render a bar chart, visually illustrating the distribution of donations across different impact areas such as education, shelter, healthcare, and food. -->
+        <div class="chart-box">
+          <div class="chart-wrap">
+            <canvas id="impactChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- The call to action section encourages visitors to take the next step and donate, using compelling content and a prominent button to inspire action. -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Every contribution makes a difference</h2>
+          <p>Your generosity helps us protect children, restore hope, and create opportunities for a safer and stronger future.</p>
+          <a href="donate.html" class="button-primary">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            Donate Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- The footer provides essential information about the organization, including a brief description and social media links, as well as a copyright notice. It serves as a closing element that reinforces the organization's mission and encourages visitors to connect with us on social media. -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <h3>Save Street Children Uganda</h3>
+          <p>Together we can create safer tomorrows for children and families across Uganda.</p>
+        </div>
+<! The social media links provide visitors with easy access to our online presence, allowing them to follow our work, stay updated on our programs, and engage with our community. Each link is represented by a recognizable icon for quick identification. -->
+        <ul class="social-links" aria-label="Social media links">
+          <li><a  aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a  aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a  aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a  aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">&copy; 2026 Save Street Children Uganda. All rights reserved.</p>
+    </div>
+  </footer>
+<!-- The script at the end of the body handles the interactive elements of the page, including the header behavior on scroll, the mobile menu toggle functionality, and the reveal animations for the impact cards. It also initializes the Chart.js bar chart to visually represent the impact of donations. -->
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
+    const mobileLinks = mobilePanel.querySelectorAll("a");
+    const revealItems = document.querySelectorAll(".reveal");
+// The setHeaderState function toggles the "scrolled" class on the header based on the scroll position, creating a dynamic effect that enhances readability and visual appeal as users navigate the page. The closeMenu and toggleMenu functions manage the state of the mobile navigation panel, ensuring a smooth and intuitive user experience on smaller screens. The IntersectionObserver is used to create reveal animations for the impact cards, adding an engaging visual element as users scroll through the content. Finally, the Chart.js library is initialized to render a bar chart that illustrates the impact of donations across different support areas, providing a clear and compelling visual representation of how contributions make a difference.
+    function setHeaderState() {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }
+// The closeMenu function is responsible for closing the mobile navigation panel, resetting the aria-expanded attribute for accessibility, and restoring the body's overflow to allow scrolling. The toggleMenu function toggles the visibility of the mobile panel and updates the aria-expanded attribute accordingly, while also managing the body's overflow to prevent background scrolling when the menu is open. Event listeners are added to handle clicks on the menu toggle button, clicks outside the mobile menu to close it, and clicks on mobile links to ensure the menu closes after a selection is made. The IntersectionObserver is set up to add a "visible" class to impact cards as they come into view, creating a smooth reveal effect. Finally, a Chart.js bar chart is initialized to visually represent the distribution of donations across key impact areas.
+    function closeMenu() {
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+// The toggleMenu function toggles the "open" class on the mobile panel, updates the aria-expanded attribute for accessibility, and manages the body's overflow to prevent background scrolling when the menu is open. Event listeners are set up to handle user interactions with the menu toggle button, clicks outside the mobile menu to close it, and clicks on mobile links to ensure the menu closes after a selection is made. The IntersectionObserver is used to create reveal animations for impact cards as they come into view, enhancing the visual engagement of the page. Finally, a Chart.js bar chart is initialized to visually represent the impact of donations across different support areas, providing a clear and compelling visual representation of how contributions make a difference.
+    function toggleMenu() {
+      const isOpen = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+// Event listeners are added to handle clicks on the menu toggle button, clicks outside the mobile menu to close it, and clicks on mobile links to ensure the menu closes after a selection is made. The IntersectionObserver is set up to add a "visible" class to impact cards as they come into view, creating a smooth reveal effect. Finally, a Chart.js bar chart is initialized to visually represent the distribution of donations across key impact areas, providing a clear and compelling visual representation of how contributions make a difference.
+    menuToggle.addEventListener("click", toggleMenu);
+// The event listener on the mobile panel checks if the click target is the panel itself (indicating a click outside the menu) and calls the closeMenu function to hide the mobile navigation. This ensures that users can easily close the menu by clicking anywhere outside of it, enhancing the user experience on mobile devices.
+    mobilePanel.addEventListener("click", function (event) {
+      if (event.target === mobilePanel) {
+        closeMenu();
+      }
+    });
+// Each mobile link has an event listener that calls the closeMenu function when clicked, ensuring that the mobile navigation panel closes after a user selects a link. This provides a seamless and intuitive navigation experience on mobile devices, allowing users to easily access the content they want without having to manually close the menu afterward.
+    mobileLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+// The IntersectionObserver is used to create reveal animations for the impact cards as they come into view. When an impact card intersects with the viewport at the specified threshold, the "visible" class is added to trigger the CSS transition, and the observer unobserves that card to prevent repeated animations. Each card's transition delay is set based on its index to create a staggered reveal effect, enhancing the visual engagement of the page as users scroll through the content.
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+// Each impact card has its transition delay set based on its index in the revealItems NodeList, creating a staggered animation effect as they come into view. The observer then observes each card to trigger the reveal animation when it intersects with the viewport, enhancing the visual engagement of the page as users scroll through the content.
+    revealItems.forEach(function (item, index) {
+      item.style.transitionDelay = (index * 0.12) + "s";
+      observer.observe(item);
+    });
+// The Chart.js library is initialized to create a bar chart that visually represents the impact of donations across different support areas such as education, shelter, healthcare, and food. The chart is configured with custom colors, rounded corners, and tooltips that display percentage values, providing a clear and engaging way for visitors to understand how their contributions make a difference.
+    const ctx = document.getElementById("impactChart");
+// The new Chart instance is created with the specified configuration, including the type of chart (bar), the data to be displayed (labels and datasets), and various options for responsiveness, styling, and interactivity. The chart visually illustrates the distribution of donations across key impact areas, making it easier for visitors to grasp the significance of their contributions.
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Education", "Shelter", "Health", "Food"],
+        datasets: [{
+          label: "Donation Impact",
+          data: [40, 30, 20, 10],
+          backgroundColor: [
+            "#3ea765",
+            "#2d8f55",
+            "#1f6f43",
+            "#7bc68e"
+          ],
+          borderRadius: 12,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                return context.parsed.y + "%";
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              color: "#243126",
+              font: {
+                family: "Poppins"
+              }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            max: 50,
+            ticks: {
+              callback: function (value) {
+                return value + "%";
+              },
+              color: "#607164",
+              font: {
+                family: "Poppins"
+              }
+            },
+            grid: {
+              color: "rgba(31, 111, 67, 0.08)"
+            }
+          }
+        }
+      }
+    });
+// The setHeaderState function is called on the scroll event to toggle the "scrolled" class on the header based on the scroll position, creating a dynamic effect that enhances readability and visual appeal as users navigate the page. Additionally, an event listener is added for the resize event to ensure that the mobile menu is closed if the window is resized to a width greater than 860 pixels, maintaining a consistent and user-friendly navigation experience across different screen sizes.//
+    window.addEventListener("scroll", setHeaderState, { passive: true });
+// The event listener on the window's resize event checks if the inner width exceeds 860 pixels, and if so, it calls the closeMenu function to ensure that the mobile navigation panel is closed when transitioning to a larger screen size. This helps maintain a consistent and user-friendly navigation experience across different devices and screen sizes.
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) {
+        closeMenu();
+      }
+    });
+// The setHeaderState function is called once on page load to ensure that the header's initial state is correctly set based on the current scroll position, providing a seamless and visually appealing experience for users as soon as they land on the page.
+    setHeaderState();
+  </script>
+</body>
+</html>
+

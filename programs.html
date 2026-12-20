@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Programs | Save Street Children Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {
+      --green-900: #123524;
+      --green-700: #1f6f43;
+      --green-600: #2d8f55;
+      --green-500: #3ea765;
+      --green-100: #e7f6eb;
+      --green-050: #f5fbf6;
+      --white: #ffffff;
+      --text: #243126;
+      --muted: #607164;
+      --shadow: 0 20px 45px rgba(18, 53, 36, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --nav-height: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(62, 167, 101, 0.14), transparent 28%),
+        linear-gradient(180deg, #fcfffc 0%, #f4fbf6 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(18, 53, 36, 0.1);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+      max-width: 320px;
+    }
+
+    .site-header.scrolled .brand {
+      color: var(--green-900);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(62, 167, 101, 0.95), rgba(31, 111, 67, 0.95));
+      box-shadow: 0 12px 25px rgba(18, 53, 36, 0.22);
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      transition: color 0.25s ease;
+    }
+
+    .site-header.scrolled .nav-links a {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--green-500);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.active {
+      color: #9bf0b5;
+    }
+
+    .site-header.scrolled .nav-links a:hover,
+    .site-header.scrolled .nav-links a:focus-visible,
+    .site-header.scrolled .nav-links a.active {
+      color: var(--green-700);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1101;
+    }
+
+    .menu-toggle span {
+      position: absolute;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 999px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .site-header.scrolled .menu-toggle span {
+      background: var(--green-900);
+    }
+
+    .menu-toggle span:nth-child(1) {
+      transform: translate(-50%, -7px);
+    }
+
+    .menu-toggle span:nth-child(2) {
+      transform: translate(-50%, 0);
+    }
+
+    .menu-toggle span:nth-child(3) {
+      transform: translate(-50%, 7px);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translate(-50%, 0) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translate(-50%, 0) rotate(-45deg);
+    }
+
+    .mobile-panel {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 28, 18, 0.58);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: calc(var(--nav-height) + 1rem) 1rem 1rem;
+      z-index: 1050;
+    }
+
+    .mobile-panel.open {
+      display: flex;
+    }
+
+    .mobile-menu {
+      width: min(320px, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(62, 167, 101, 0.14);
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a:focus-visible,
+    .mobile-menu a.active {
+      background: var(--green-100);
+      color: var(--green-700);
+      transform: translateX(4px);
+    }
+
+    .page-hero {
+      padding: calc(var(--nav-height) + 4rem) 0 3rem;
+      background:
+        linear-gradient(135deg, rgba(18, 53, 36, 0.92), rgba(31, 111, 67, 0.82)),
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .page-hero p {
+      max-width: 660px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .programs-section {
+      padding: 5rem 0;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .program-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31, 111, 67, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .program-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .program-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 50px rgba(18, 53, 36, 0.18);
+    }
+
+    .program-image {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .program-content {
+      padding: 1.4rem;
+    }
+
+    .program-content h2 {
+      font-size: 1.35rem;
+      color: var(--green-900);
+      margin-bottom: 0.7rem;
+    }
+
+    .program-content p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      min-height: 72px;
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(31, 111, 67, 0.26);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 36px rgba(31, 111, 67, 0.38);
+    }
+
+    .cta-section {
+      padding: 2rem 0 5rem;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(18, 53, 36, 0.96), rgba(31, 111, 67, 0.9));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.4rem;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(18, 53, 36, 0.22);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-box p {
+      max-width: 620px;
+      margin: 0 auto 1.4rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .footer {
+      background: var(--green-900);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 480px;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      background: var(--green-500);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 1080px) {
+      .programs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-shell {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand {
+        max-width: 240px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-height: 76px;
+      }
+
+      .container {
+        width: min(100% - 1.25rem, 1100px);
+      }
+
+      .page-hero {
+        padding: calc(var(--nav-height) + 3rem) 0 2.5rem;
+      }
+
+      .programs-section {
+        padding: 4rem 0;
+      }
+
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-image {
+        height: 210px;
+      }
+
+      .program-content p {
+        min-height: auto;
+      }
+
+      .cta-box {
+        padding: 1.8rem;
+      }
+
+      .footer-shell {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><i class="fa-solid fa-heart"></i></span>
+          <span class="brand-text">Save Street Children Uganda</span>
+        </a>
+<!-- Navigation links with active state and hover effects -->
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="programs.html" class="active" aria-current="page">Programs</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="get involved.html">Get Involved</a></li>
+        </ul>
+<!-- Menu toggle button for mobile navigation with ARIA attributes for accessibility -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobilePanel">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+<!-- Mobile navigation panel with links and hover effects -->
+  <div class="mobile-panel" id="mobilePanel">
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html" class="active" aria-current="page">Programs</a>
+      <a href="donate.html">Donate</a>
+      <a href="contact.html">Contact</a>
+      <a href="involved.html">Get Involved</a>
+    </nav>
+  </div>
+<!-- Main content area with hero section, programs grid, call-to-action, and footer -->
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Our Programs</h1>
+        <p>Making a difference in children's lives</p>
+      </div>
+    </section>
+<!-- Programs grid showcasing different initiatives with images, descriptions, and links to learn more -->
+    <section class="programs-section">
+      <div class="container">
+        <div class="programs-grid">
+          <article class="program-card reveal">
+            <img class="program-image" src="https://sunafredu.org/wp-content/uploads/2020/04/sunshineafrica2.jpeg">
+            <div class="program-content">
+              <h2>Education Support</h2>
+              <p>
+                We help children return to school by providing tuition support, learning materials,
+                uniforms, and mentorship that encourages long-term academic growth.
+              </p>
+              <a href="get involved.html" class="button-primary">Learn More</a>
+            </div>
+          </article>
+<!-- Each program card has a reveal animation on scroll, with staggered delays for a dynamic entrance effect -->
+          <article class="program-card reveal">
+            <img class="program-image" src="https://groundup.org.za/media/uploads/images/photographers/nonku_mncube/expansion.jpg">
+            <div class="program-content">
+              <h2>Shelter &amp; Care</h2>
+              <p>
+                Our shelter and care program gives vulnerable children a safe place to stay, nutritious
+                meals, emotional support, and a stable environment for healing.
+              </p>
+              <a href="get involved.html" class="button-primary">Learn More</a>
+            </div>
+          </article>
+<!-- Additional program cards with consistent styling and structure -->
+          <article class="program-card reveal">
+            <img class="program-image" src="https://tse2.mm.bing.net/th/id/OIP.OVwzkIUrZgvN2bpHoyldOQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+            <div class="program-content">
+              <h2>Health Services</h2>
+              <p>
+                We connect children to medical checkups, counseling, nutrition support, and wellness
+                services that protect their health and restore their confidence.
+              </p>
+              <a href="get involved.html" class="button-primary">Learn More</a>
+            </div>
+          </article>
+<!-- The final program card focuses on skills training, emphasizing the importance of vocational guidance and practical training for youth empowerment -->
+          <article class="program-card reveal">
+            <img class="program-image" src="https://abusiness-ideas.com/wp-content/uploads/2023/11/Help-Africa-charity.png">
+            <div class="program-content">
+              <h2>Skills Training</h2>
+              <p>
+                Through vocational guidance and practical training, we equip young people with useful
+                life skills that open doors to independence and brighter futures.
+              </p>
+              <a href="get involved.html" class="button-primary">Learn More</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+<!-- Call-to-action section encouraging visitors to support the programs with a donation, featuring a prominent button and compelling messaging -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Support Our Programs</h2>
+          <p>
+            Your support helps us keep children safe, in school, healthy, and prepared for a hopeful future.
+          </p>
+          <a href="donate.html" class="button-primary">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            Donate Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- Footer with organization information, social media links, and copyright notice --> 
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <h3>Save Street Children Uganda</h3>
+          <p>
+            Together we can create safer tomorrows for children and families across Uganda.
+          </p>
+        </div>
+<!-- Social media links with hover effects and ARIA labels for accessibility -->
+        <ul class="social-links" aria-label="Social media links">
+          <li><a  aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a  aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a  aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a  aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">&copy; 2026 Save Street Children Uganda. All rights reserved.</p>
+    </div>
+  </footer>
+<!-- JavaScript for interactive features: header scroll effect, mobile menu toggle, and reveal animations for program cards -->
+  <script>
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
+    const mobileLinks = mobilePanel.querySelectorAll("a");
+    const revealCards = document.querySelectorAll(".reveal");
+// Function to toggle header styles based on scroll position, adding a "scrolled" class when the user scrolls down past a certain point
+    function setHeaderState() {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }
+// Function to close the mobile menu, removing the "open" class and resetting ARIA attributes and body overflow
+    function closeMenu() {
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+// Function to toggle the mobile menu open and closed, updating ARIA attributes and preventing body scroll when the menu is open
+    function toggleMenu() {
+      const isOpen = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+// Event listeners for menu toggle button, mobile panel click to close, and mobile link clicks to close the menu
+    menuToggle.addEventListener("click", toggleMenu);
+// Close the mobile menu when clicking outside the menu content
+    mobilePanel.addEventListener("click", function (event) {
+      if (event.target === mobilePanel) {
+        closeMenu();
+      }
+    });
+// Close the mobile menu when any navigation link is clicked
+    mobileLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+// IntersectionObserver to reveal program cards with a fade-in and slide-up animation as they enter the viewport, with staggered delays for a dynamic effect
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+// Apply staggered transition delays to each card and observe them for intersection with the viewport
+    revealCards.forEach(function (card, index) {
+      card.style.transitionDelay = (index * 0.12) + "s";
+      observer.observe(card);
+    });
+// Update header state on scroll and handle window resize to ensure menu is closed on larger screens
+    window.addEventListener("scroll", setHeaderState, { passive: true });
+// Handle window resize to automatically close the mobile menu if the screen is resized to a larger width
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) {
+        closeMenu();
+      }
+    });
+// Initial check to set header state on page load
+    setHeaderState();
+  </script>
+</body>
+</html>
